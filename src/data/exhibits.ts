@@ -6,31 +6,38 @@ const disclaimer =
 const sageGrouseOverview: Citation = {
   label: "Greater Sage-Grouse overview. All About Birds, Cornell Lab of Ornithology.",
   url: "https://www.allaboutbirds.org/guide/Greater_Sage-Grouse/overview",
+  short: "Cornell Lab species guide",
 };
 const dancersOfSpring: Citation = {
   label: "“Dancers of Spring: Displaying Grouse Are a Must-See Spectacle.” All About Birds, Cornell Lab of Ornithology.",
   url: "https://www.allaboutbirds.org/news/dancers-of-spring-displaying-grouse-are-a-must-see-spectacle/",
+  short: "Cornell Lab on lek displays",
 };
 const natGeoManakin: Citation = {
   label: "“‘Moonwalking’ Birds and Other Crazy Courtship Rituals.” National Geographic.",
   url: "https://www.nationalgeographic.com/animals/article/animals-birds-courtship-mating",
+  short: "National Geographic",
 };
 const stilesSkutch: Citation = {
   label:
     "Stiles, F. G. & Skutch, A. F. (1989). A Guide to the Birds of Costa Rica. Cornell University Press. (Plumage and display description, as quoted by Improbable Research.)",
   url: "https://improbable.com/2006/09/25/an-all-natural-michael-jackson/",
+  short: "Stiles & Skutch (1989), via Improbable Research",
 };
 const cornellManakinChapter: Citation = {
   label: "“Chapter 11: How it Evolved: the Red-capped Manakin.” Kimberly Bostwick / Cornell Lab of Ornithology, Vimeo.",
   url: "https://vimeo.com/40657519",
+  short: "Cornell Lab film",
 };
 const parotiaBallerina: Citation = {
   label: "“Parotia: Ballerina Dance.” Bird Academy, Cornell Lab of Ornithology.",
   url: "https://academy.allaboutbirds.org/parotia-ballerina-dance/",
+  short: "Cornell Lab: the ballerina dance",
 };
 const parotiaSkirt: Citation = {
   label: "“Bird-of-Paradise Spreads His Feather Skirt and Dances.” Bird Academy, Cornell Lab of Ornithology.",
   url: "https://academy.allaboutbirds.org/bird-of-paradise-spreads-his-feather-skirt-and-dances/",
+  short: "Cornell Lab: the feather skirt",
 };
 
 export const exhibits: Exhibit[] = [
@@ -82,6 +89,14 @@ export const exhibits: Exhibit[] = [
       alternatives: [
         { label: "Take You Dancing – GMA Live", url: "https://www.youtube.com/watch?v=bfWFF9oM3OQ" },
       ],
+    },
+    evidence: {
+      avian:
+        "Each spring at dawn, male Greater Sage-Grouse gather on traditional display grounds called leks. A displaying male fans his spiky tail, struts forward, and inflates two golden air sacs on his chest, releasing them with pops that carry across the sagebrush. Females inspect the line-up, and most choose one or two of the males.",
+      human: {
+        observation: "Thoracic conviction",
+        text: "The specimen deploys the chest with a confidence the sage-grouse can only achieve by inflating it. Every movement lands precisely on the beat, with no visible effort, and observers report a sudden and unscheduled interest in dance lessons.",
+      },
     },
     observation: [
       "In the avian clip, watch the moment the neck air sacs swell and the tail fans upright. The whole bird becomes, briefly, a chest.",
@@ -160,6 +175,14 @@ export const exhibits: Exhibit[] = [
         startSeconds: null,
         endSeconds: null,
         rightsNote: "Player embedded by Classic Motown on its official performance page.",
+      },
+    },
+    evidence: {
+      avian:
+        "Male Red-capped Manakins display to visiting females at leks in tropical forest from southern Mexico to north-western South America. The showpiece is a rapid backward slide along a branch, legs stretched and bright yellow thighs exposed, set to snapping, flapping and buzzing. Observers have compared it to the moonwalk.",
+      human: {
+        observation: "Backward locomotion",
+        text: "The specimen travels backward while appearing to walk forward, a feat of fluidity the manakin can only manage on a branch. The 1983 broadcast audience responded audibly. Many observers have since attempted the technique in their own kitchens, with considerably less success.",
       },
     },
     observation: [
@@ -244,6 +267,14 @@ export const exhibits: Exhibit[] = [
           url: "https://www.theguardian.com/stage/dance-blog/2015/feb/12/sergei-polunin-hozier-take-me-to-church-david-lachapelle",
         },
       ],
+    },
+    evidence: {
+      avian:
+        "In New Guinea, the male Western Parotia clears his own court on the forest floor and tidies it between performances. He bows, spreads his flank feathers into a skirt, and stutter-steps while shaking his head. The female watches from a perch above, where he looks like a wobbling black disc.",
+      human: {
+        observation: "Suspended elevation",
+        text: "The specimen leaves the ground with alarming ease and returns with more grace than gravity should permit. The parotia needs an entire skirt of feathers to hold an audience this still; the specimen needs only a bare room and impeccable lines. Observers have been seen forgetting to breathe.",
+      },
     },
     observation: [
       "In the avian clip, watch the bow, the unfurling of the skirt, and the stutter-step across a court the bird has swept himself.",

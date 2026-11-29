@@ -4,6 +4,8 @@
 export type Citation = {
   label: string;
   url: string;
+  /** Few-word name for discreet source links on the evidence sheet. */
+  short?: string;
 };
 
 export type VideoSource = {
@@ -56,6 +58,20 @@ export type Exhibit = {
     work: string;
     video: VideoSource;
     alternatives?: Citation[];
+  };
+  /** The homepage evidence sheet: about 30–60 words (two or three sentences)
+   *  per subject. */
+  evidence: {
+    /** Documented behaviour only, restated from the sourced `bird` material. */
+    avian: string;
+    /** Affectionate, deadpan field observation. Celebrates the performer,
+     *  uses no gendered language, and never ridicules. The sheet appends the
+     *  signature "It's science." itself, so leave it out here. */
+    human: {
+      /** Short heading, e.g. "Hip articulation". */
+      observation: string;
+      text: string;
+    };
   };
   /** What the viewer should notice. Editorial; asserts no synchronization. */
   observation: string[];
