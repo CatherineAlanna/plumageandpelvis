@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { cast, bill } from "@/mocks/cast";
 import { useDanceParty, youTubePoster } from "@/mocks/useDanceParty";
 import { Well, ArrowOut, fmtClock } from "@/mocks/Well";
 import type { Exhibit } from "@/data/types";
+import { EvidenceSheet } from "./EvidenceSheet";
 import s from "./lek.module.css";
 
 /** The word painted on the dome. "30 Second Dance Party" is a trademarked
@@ -94,15 +95,96 @@ function NextIcon() {
   );
 }
 
+/** Where the deal is kept, so leaving for the archive and coming back (or
+ *  reloading) never reshuffles the pairing on the floor. Per tab. */
+const DEAL_KEY = "pp-lek-deal";
+/** History-state flag marking the entry pushed when the evidence opens. */
+const EVIDENCE_STATE = "ppEvidence";
+
+function readDeal(): { deck: number[]; pos: number } | null {
+  try {
+    const raw = sessionStorage.getItem(DEAL_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw) as { deck?: unknown; pos?: unknown };
+    const deck = d.deck;
+    const pos = d.pos;
+    if (
+      !Array.isArray(deck) ||
+      deck.length !== cast.length ||
+      typeof pos !== "number" ||
+      pos < 0 ||
+      pos >= deck.length ||
+      [...deck].sort((a, b) => a - b).some((v, k) => v !== k)
+    ) {
+      return null;
+    }
+    return { deck: deck as number[], pos };
+  } catch {
+    return null;
+  }
+}
+
+function evidenceInHistory(): string | null {
+  const st = window.history.state as Record<string, unknown> | null;
+  const v = st?.[EVIDENCE_STATE];
+  return typeof v === "string" ? v : null;
+}
+
 /** The homepage: one random pairing per visit, then Next deals the rest
- *  in a shuffled order before any pairing repeats. */
+ *  in a shuffled order before any pairing repeats. Only Next changes the
+ *  pairing; the evidence opens over the floor and leaves it untouched. */
 export function Lek() {
   const [deck, setDeck] = useState<number[]>(() => cast.map((_, k) => k));
   const [pos, setPos] = useState(0);
-  useEffect(() => {
-    setDeck(shuffled(cast.length));
-  }, []);
+  const [dealt, setDealt] = useState(false);
+  const [evidenceOpen, setEvidenceOpen] = useState(false);
   const exhibit = cast[deck[pos]];
+  const currentId = useRef(exhibit.id);
+  currentId.current = exhibit.id;
+
+  useEffect(() => {
+    const saved = readDeal();
+    const d = saved ?? { deck: shuffled(cast.length), pos: 0 };
+    setDeck(d.deck);
+    setPos(d.pos);
+    setDealt(true);
+    // Reloaded with the evidence open: open it again for the same pairing.
+    if (evidenceInHistory() === cast[d.deck[d.pos]].id) setEvidenceOpen(true);
+  }, []);
+
+  useEffect(() => {
+    if (!dealt) return;
+    try {
+      sessionStorage.setItem(DEAL_KEY, JSON.stringify({ deck, pos }));
+    } catch {
+      /* private mode etc.: the pairing just won't survive a reload */
+    }
+  }, [dealt, deck, pos]);
+
+  // Browser back closes the evidence; forward reopens it, but only for the
+  // pairing it was opened on. Neither ever touches the deal.
+  useEffect(() => {
+    const onPop = () => setEvidenceOpen(evidenceInHistory() === currentId.current);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  const openEvidence = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Modified clicks still open the full archive page in a new tab.
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    if (evidenceInHistory() !== exhibit.id) {
+      window.history.pushState({ [EVIDENCE_STATE]: exhibit.id }, "");
+    }
+    setEvidenceOpen(true);
+  };
+
+  const returnToSpecimens = useCallback(() => {
+    // Step back off the entry we pushed, so Back afterwards leaves the page
+    // as usual. popstate then closes the sheet.
+    if (evidenceInHistory()) window.history.back();
+    else setEvidenceOpen(false);
+  }, []);
 
   const next = () => {
     if (pos + 1 < deck.length) {
@@ -128,7 +210,12 @@ export function Lek() {
           Now showing {exhibit.bird.species} and {exhibit.human.performer}
         </p>
         <nav className={s.exits} aria-label="Site">
-          <Link className={s.evidence} href={`/archive/${exhibit.slug}`}>
+          <Link
+            className={s.evidence}
+            href={`/archive/${exhibit.slug}`}
+            onClick={openEvidence}
+            aria-haspopup="dialog"
+          >
             <span className={s.caseLine}>Case file · {exhibit.movementType}</span>
             <span className={s.evidenceWord}>
               The evidence <ArrowOut size={22} />
@@ -141,6 +228,7 @@ export function Lek() {
           )}
         </nav>
       </Floor>
+      <EvidenceSheet exhibit={exhibit} open={evidenceOpen} onReturn={returnToSpecimens} />
     </div>
   );
 }
