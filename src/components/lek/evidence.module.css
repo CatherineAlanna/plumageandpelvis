@@ -1,0 +1,291 @@
+/* The evidence sheet: a case file laid over the lek. Same room, same light,
+   same two colours per specimen, so it reads as part of the floor rather
+   than a trip somewhere else. Palette tokens come from .root in lek.module.css. */
+
+.sheet {
+  --edge: var(--cyan);
+  width: min(1080px, calc(100vw - 48px));
+  max-width: none;
+  max-height: calc(100svh - 48px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(60% 50% at 0% 0%, rgb(34 228 255 / 0.12), transparent 70%),
+    radial-gradient(50% 40% at 100% 100%, rgb(255 46 154 / 0.12), transparent 70%),
+    var(--ground);
+  color: var(--white);
+  border: 3px solid var(--edge);
+  box-shadow: 0 40px 90px -20px rgb(0 0 0 / 0.9);
+  font-family: var(--lek-ui), system-ui, sans-serif;
+}
+.sheet::backdrop {
+  background: rgb(14 7 22 / 0.78);
+  backdrop-filter: blur(6px) saturate(1.2);
+}
+.sheet:focus-visible { outline: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] { animation: rise 420ms var(--ease); }
+  .sheet[open]::backdrop { animation: fade 300ms ease-out; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px) rotate(-0.6deg); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+:global(html:has(dialog[open])) { overflow: hidden; }
+
+.inner {
+  display: grid;
+  gap: 22px;
+  padding: 26px clamp(18px, 4vw, 44px) 0;
+}
+
+/* ---------- Header ---------- */
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.caseLine {
+  margin: 0;
+  font: 700 12px/1.3 var(--lek-ui), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.close {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 2px solid rgb(255 246 251 / 0.4);
+  border-radius: 50%;
+  color: var(--white);
+  cursor: pointer;
+  transition: border-color 200ms var(--ease), color 200ms var(--ease);
+}
+.close:hover { border-color: var(--cyan); color: var(--cyan); }
+.close:focus-visible { outline: 3px solid var(--acid); outline-offset: 3px; }
+
+.title {
+  margin: -6px 0 0;
+  display: grid;
+  gap: 2px;
+  font: 900 clamp(2.6rem, 6vw, 4.6rem)/0.86 var(--lek-display), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--cyan);
+}
+.titleSub {
+  font-size: 0.52em;
+  line-height: 1;
+  color: var(--white);
+}
+.lede {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgb(255 246 251 / 0.82);
+}
+
+/* ---------- The two specimens ---------- */
+
+.specimens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(18px, 3vw, 36px);
+  padding-top: 10px;
+}
+.specimen {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 28px 22px 20px;
+  background: rgb(255 246 251 / 0.035);
+  border: 3px solid;
+}
+.avian { border-color: var(--acid); transform: rotate(-0.8deg); }
+.human { border-color: var(--mag); transform: rotate(0.8deg); }
+
+.tape {
+  position: absolute;
+  top: -15px;
+  padding: 3px 12px 1px;
+  font: 800 1.05rem/1.1 var(--lek-display), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ground);
+}
+.avian .tape { left: -10px; background: var(--acid); transform: rotate(-2deg); }
+.human .tape { right: -10px; background: var(--mag); transform: rotate(2deg); }
+
+.name {
+  margin: 0;
+  font: 900 clamp(1.7rem, 3vw, 2.3rem)/0.95 var(--lek-display), sans-serif;
+  text-transform: uppercase;
+}
+.avian .name { color: var(--acid); }
+.human .name { color: var(--mag); }
+.sub {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: rgb(255 246 251 / 0.7);
+}
+.body {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.sources {
+  margin: 6px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgb(255 246 251 / 0.16);
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgb(255 246 251 / 0.72);
+}
+.sourcesLabel {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--white);
+}
+.sources a { color: inherit; text-underline-offset: 0.2em; }
+.sources a:hover { color: var(--acid); }
+.sources a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* The Institute's signature. Deadpan: small, set apart, never shouted. */
+.observation {
+  margin: 0;
+  font: 700 11px/1.3 var(--lek-ui), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mag);
+}
+.signature {
+  justify-self: end;
+  margin: 4px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid rgb(255 46 154 / 0.45);
+  font: 500 14px/1.2 var(--lek-ui), sans-serif;
+  letter-spacing: 0.06em;
+  color: rgb(255 246 251 / 0.78);
+}
+
+/* ---------- Verdict and the way back ---------- */
+
+.verdictRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.verdict {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+/* Only the way back stays pinned, so it is always one tap away. */
+.foot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 0 calc(-1 * clamp(18px, 4vw, 44px));
+  padding: 16px clamp(18px, 4vw, 44px) 18px;
+  background: rgb(14 7 22 / 0.92);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgb(34 228 255 / 0.35);
+}
+.waiting {
+  margin: 0;
+  font-size: 14px;
+  color: rgb(255 246 251 / 0.72);
+}
+.verdictLabel {
+  font: 700 11px/1.2 var(--lek-ui), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(255 246 251 / 0.72);
+}
+.stamp {
+  padding: 4px 10px 2px;
+  border: 2px solid var(--ember);
+  color: var(--ember);
+  font: 800 1.15rem/1 var(--lek-display), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transform: rotate(-3deg);
+}
+
+.return {
+  flex: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 26px 8px 20px;
+  background: var(--cyan);
+  border: 0;
+  border-radius: 999px;
+  color: var(--ground);
+  font: 900 clamp(1.35rem, 2.2vw, 1.75rem)/1 var(--lek-display), sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 0 -2px rgb(0 0 0 / 0.5);
+  transition: transform 160ms var(--ease), background-color 200ms var(--ease), box-shadow 160ms var(--ease);
+}
+.return:hover { background: var(--acid); }
+.return:active { transform: translateY(4px); box-shadow: 0 4px 0 -2px rgb(0 0 0 / 0.5); }
+.return:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
+.return svg { transition: transform 300ms var(--ease); }
+.return:hover svg { transform: translateX(-3px); }
+
+.fine {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgb(255 246 251 / 0.62);
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 719px) {
+  .sheet {
+    width: 100vw;
+    max-height: 100svh;
+    height: 100svh;
+    border-width: 0;
+    border-top: 3px solid var(--edge);
+  }
+  .inner { gap: 18px; padding-top: 18px; }
+  .caseLine { font-size: 10.5px; letter-spacing: 0.12em; }
+  .specimens { grid-template-columns: 1fr; gap: 30px; }
+  .specimen { padding: 26px 18px 16px; }
+  .body { font-size: 16.5px; }
+  .foot { padding-top: 12px; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .waiting { display: none; }
+  .return { width: 100%; }
+}
